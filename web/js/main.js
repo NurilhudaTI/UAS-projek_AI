@@ -1,0 +1,18 @@
+import {S,on,undo,redo,toast} from './state.js';
+import {addMedia,loop,toggle,seek,ui} from './player.js';
+import {initTimeline,renderAll,split,del,closeGaps,addText} from './timeline.js';
+import {silence,scenes,enhance,ask} from './ai.js';
+import {exportVideo} from './export.js';
+const $=s=>document.querySelector(s),click=(s,f)=>$(s).addEventListener('click',f);
+on(renderAll);initTimeline();renderAll();loop();
+click('#imp',()=>$('#file').click());
+$('#file').onchange=async e=>{for(const f of e.target.files)await addMedia(f);e.target.value=''};
+click('#undo',undo);click('#redo',redo);click('#rew',()=>seek(0));click('#pp',toggle);
+click('#split',()=>split());click('#del',()=>del());click('#gap',closeGaps);
+click('#txt',()=>addText(prompt('Teks judul:')));
+click('#sil',silence);click('#scn',scenes);click('#enh',enhance);
+click('#ask',()=>ask($('#q').value.trim()));
+click('#exp',()=>exportVideo($('#fmt').value));
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.code=='Space'){e.preventDefault();toggle()}else if(e.key=='s')split();else if(e.key=='Delete')del();
+ else if(e.ctrlKey&&e.key=='z'){e.preventDefault();undo()}else if(e.ctrlKey&&e.key=='y'){e.preventDefault();redo()}});

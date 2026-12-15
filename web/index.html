@@ -1,0 +1,17 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Studio Potong</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/style.css"></head><body>
+<header><b>Studio Potong</b><button id="imp">Impor media</button><button id="undo" title="Ctrl+Z">↶</button><button id="redo" title="Ctrl+Y">↷</button>
+<select id="fmt"><option value="mp4">MP4 (via server)</option><option value="webm">WebM (lokal)</option></select><button id="exp" class="pri">Ekspor</button>
+<input id="file" type="file" accept="video/*,audio/*" multiple hidden></header>
+<aside id="bin"><h4>MEDIA</h4><div id="mlist"></div></aside>
+<main id="pv"><canvas id="cv" width="1280" height="720"></canvas>
+<div id="ctl"><button id="rew">⏮</button><button id="pp">▶ Putar</button><span id="tm">00:00.00</span></div></main>
+<aside id="insp"></aside>
+<section id="tlw">
+<div class="bar"><button id="split">✂ Potong (S)</button><button id="del">Hapus (Del)</button><button id="gap">Rapatkan celah</button><button id="txt">+ Judul</button><span class="sp"></span>
+<button class="ai" id="sil">AI: Potong hening</button><button class="ai" id="scn">AI: Deteksi adegan</button><button class="ai" id="enh">AI: Perbaiki warna</button>
+<label class="zl">Zoom<input id="zm" type="range" min="20" max="200" value="60"></label></div>
+<div class="bar"><input id="q" placeholder="Perintah untuk Claude, mis. “buang bagian hening, beri fade 1 detik, tambah judul ‘Liburan’”"><button class="ai" id="ask">Kirim ke Claude</button></div>
+<div id="sc"><div id="tl"><div id="ruler"></div><div id="tracks"></div><div id="ph"></div></div></div>
+<div id="st">Siap.</div></section>
+<script type="module" src="js/main.js"></script></body></html>
