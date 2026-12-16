@@ -1,21 +1,112 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Studio Potong</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/style.css"></head><body>
-<header><span class="sv">Studio Potong</span><b id="title" contenteditable spellcheck="false">Proyek Saya</b>
-<div class="hr"><select id="fmt"><option value="mp4">MP4 (via server)</option><option value="webm">WebM (lokal)</option></select><button id="exp" class="exp">⬆ Ekspor</button></div>
-<input id="file" type="file" accept="video/*,audio/*" multiple hidden></header>
-<section id="left" class="panel"><nav id="tabs"><button data-tab="media" class="on">🎞<br>Media</button><button data-tab="teks">T<br>Teks</button><button data-tab="ai">✨<br>AI</button></nav>
-<div id="tp"><div class="tab on" id="t-media"><button id="imp" class="big">＋ Impor</button><div id="mlist"></div></div>
-<div class="tab" id="t-teks"><input id="ttx" placeholder="Tulis judul…"><button id="txt" class="big">Tambah di posisi playhead</button></div>
-<div class="tab" id="t-ai"><button class="ai big" id="sil">Potong hening</button><button class="ai big" id="scn">Deteksi adegan</button><button class="ai big" id="enh">Perbaiki warna</button>
-<textarea id="q" rows="3" placeholder="Perintah untuk Claude, mis. “buang bagian hening, beri fade 1 detik, tambah judul ‘Liburan’”"></textarea><button class="ai big" id="ask">Kirim ke Claude</button></div></div></section>
-<div class="g v" id="g1"></div>
-<section id="pv" class="panel"><h4>Pemutar</h4><div id="stage"><canvas id="cv" width="1280" height="720"></canvas></div>
-<div id="ctl"><span id="tm" class="cy">00:00.00</span><button id="rew">⏮</button><button id="pp" class="round">▶</button><span id="tt">00:00.00</span></div></section>
-<div class="g v" id="g2"></div>
-<aside id="insp" class="panel"></aside>
-<div class="g h" id="g3"></div>
-<section id="tlw" class="panel"><div id="tbar"><button id="undo" title="Ctrl+Z">↶</button><button id="redo" title="Ctrl+Y">↷</button><i class="sep"></i>
-<button id="split" title="S">✂ Potong</button><button id="del" title="Del">🗑 Hapus</button><button id="gap">⇥ Rapatkan</button><span class="sp"></span><span id="st">Siap.</span>
-<label class="zl">🔍<input id="zm" type="range" min="20" max="200" value="60"></label></div>
-<div id="sc"><div id="tl"><div id="ruler"></div><div id="tracks"></div><div id="ph"></div></div></div></section>
-<script type="module" src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <title>CUPCAT LITE</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <span class="sv">CUPCAT LITE</span>
+    <b id="title" contenteditable="true" spellcheck="false" aria-label="Judul proyek">Proyek Saya</b>
+    <div class="hr">
+      <label class="sr-only" for="fmt">Format ekspor</label>
+      <select id="fmt">
+        <option value="mp4">MP4 (via server)</option>
+        <option value="webm">WebM (lokal)</option>
+      </select>
+      <button type="button" id="exp" class="exp">⬆ Ekspor</button>
+    </div>
+    <input id="file" type="file" accept="video/*,audio/*" multiple hidden>
+  </header>
+
+  <section id="left" class="panel" aria-label="Alat penyuntingan">
+    <nav id="tabs" aria-label="Kategori alat">
+      <button type="button" data-tab="media" class="on">🎞<br>Media</button>
+      <button type="button" data-tab="teks">T<br>Teks</button>
+      <button type="button" data-tab="ai">✨<br>AI</button>
+    </nav>
+    <div id="tp">
+      <div class="tab on" id="t-media">
+        <button type="button" id="imp" class="big">+ Impor</button>
+        <div id="mlist"></div>
+      </div>
+
+      <div class="tab" id="t-teks">
+        <label class="ai-lbl" for="ttx">Teks judul</label>
+        <input id="ttx" placeholder="Tulis judul...">
+        <button type="button" id="txt" class="big">Tambah di posisi playhead</button>
+      </div>
+
+      <div class="tab" id="t-ai">
+        <button type="button" class="ai big" id="sil">Potong hening</button>
+        <button type="button" class="ai big" id="scn">Deteksi adegan</button>
+        <button type="button" class="ai big" id="enh">Perbaiki warna</button>
+
+        <label class="ai-lbl" for="ai-mode">Mesin AI gratis</label>
+        <select id="ai-mode" class="big">
+          <option value="auto">Otomatis (Lokal + Server)</option>
+          <option value="local">NLU Lokal Instan (Offline)</option>
+          <option value="webllm">WebLLM Browser (Qwen2.5 WebGPU)</option>
+          <option value="server">Server AI (Ollama / API Gratis)</option>
+        </select>
+
+        <label class="ai-lbl" for="q">Perintah editing</label>
+        <textarea id="q" rows="3"
+          placeholder="Contoh: buang bagian hening, beri fade 0.5 detik, ubah warna sinematik, tambah judul 'Liburan'"></textarea>
+        <button type="button" class="ai big" id="ask">Jalankan perintah</button>
+        <div id="ai-info" class="ai-info" role="status" aria-live="polite">Memeriksa mesin AI...</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="g v" id="g1"></div>
+
+  <section id="pv" class="panel" role="main" aria-label="Pemutar pratinjau">
+    <h4>Pemutar</h4>
+    <div id="stage">
+      <canvas id="cv" width="1280" height="720"></canvas>
+    </div>
+    <div id="ctl">
+      <span id="tm" class="cy">00:00.00</span>
+      <button type="button" id="rew" aria-label="Kembali ke awal">⏮</button>
+      <button type="button" id="pp" class="round" aria-label="Putar">▶</button>
+      <span id="tt">00:00.00</span>
+    </div>
+  </section>
+
+  <div class="g v" id="g2"></div>
+
+  <aside id="insp" class="panel" aria-label="Inspektor properti"></aside>
+
+  <div class="g h" id="g3"></div>
+
+  <section id="tlw" class="panel" aria-label="Timeline">
+    <div id="tbar">
+      <button type="button" id="undo" title="Ctrl+Z" aria-label="Undo">↶</button>
+      <button type="button" id="redo" title="Ctrl+Y" aria-label="Redo">↷</button>
+      <i class="sep" aria-hidden="true"></i>
+      <button type="button" id="split" title="S">✂ Potong</button>
+      <button type="button" id="del" title="Del">🗑 Hapus</button>
+      <button type="button" id="gap">⇥ Rapatkan</button>
+      <span class="sp"></span>
+      <span id="st" role="status" aria-live="polite">Siap.</span>
+      <label class="zl" for="zm">🔍<span class="sr-only">Zoom timeline</span><input id="zm" type="range" min="20"
+          max="200" value="60"></label>
+    </div>
+    <div id="sc">
+      <div id="tl">
+        <div id="ruler"></div>
+        <div id="tracks"></div>
+        <div id="ph"></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
